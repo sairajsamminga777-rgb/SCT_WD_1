@@ -1,0 +1,127 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+section {
+    padding: 100px 20px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f4f9;
+}
+
+section:nth-child(even) {
+    background-color: #e2e2ec;
+}
+
+/* --- NAVBAR STYLES --- */
+.navbar {
+    position: fixed; /* Keeps it visible on all pages/scroll depths */
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: transparent; /* Starts transparent */
+    transition: all 0.4s ease; /* Smooth transition for color changes */
+    z-index: 1000;
+}
+
+/* Task Requirement: Style changes when scrolled (triggered by JS) */
+.navbar.scrolled {
+    background-color: #1a1a2e;
+    padding: 15px 50px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    color: #fff;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.navbar.scrolled .logo {
+    color: #e94560; /* Logo changes color on scroll */
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 18px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+/* Task Requirement: Hover effect over a menu item */
+.nav-links a:hover, .nav-links a.active {
+    color: #e94560; 
+}
+
+/* Change link base colors when navbar background becomes dark on scroll */
+.navbar.scrolled .nav-links a {
+    color: #fff;
+}
+.navbar.scrolled .nav-links a:hover {
+    color: #e94560;
+}
+
+/* Responsive Mobile Layout */
+.menu-toggle {
+    display: none;
+    cursor: pointer;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    margin: 5px auto;
+    background-color: #fff;
+    transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        flex-direction: column;
+        background-color: #1a1a2e;
+        width: 100%;
+        text-align: center;
+        transition: 0.3s;
+    }
+    
+    .nav-links.active {
+        right: 0;
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+}
